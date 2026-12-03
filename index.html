@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomona Superlatives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f4f4ee;--paper:#fff;--ink:#000;--mute:#5f645d;--sage:#8f9e8b;--line:#e3e5dc;--field:#f4f4ee;--btn:#000;--btnink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lbl{font:500 12px Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.top{background:var(--sage);color:#fff;padding:clamp(32px,5vw,60px) max(5vw,16px) 96px}
+.top .in{max-width:760px;margin:0 auto}
+.logo{display:block;width:clamp(170px,30vw,240px);height:auto;margin:0 0 clamp(36px,6vw,64px)}
+.top .lbl{color:#000;margin:0 0 14px}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.02}
+.top .dl{display:inline-block;margin:32px 0 6px;padding:8px 12px;border:1px solid #fff;color:#fff}
+.top p.lede{margin:16px 0 0;max-width:54ch;color:#fff}
+main{max-width:760px;margin:-60px auto 0;padding:0 max(3vw,12px) 64px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3.4vw,36px)}
+label.lab{display:block;margin:0 0 8px;color:var(--mute)}
+select,input[type=text]{width:100%;font:16px Jost,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:2px;min-height:48px;padding:10px 12px}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-color:var(--sage)}
+.meter{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin:22px calc(-1*clamp(20px,3.4vw,36px)) 0;padding:14px clamp(20px,3.4vw,36px);display:flex;gap:14px;align-items:center}
+.bar{flex:1;height:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sage);transition:width .4s}
+.cnt{white-space:nowrap;color:var(--mute)}
+ol.q{list-style:none;margin:0;padding:0;counter-reset:q}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px 14px;padding:20px 0;border-bottom:1px solid var(--line)}
+ol.q li::before{content:counter(q,decimal-leading-zero);grid-row:span 2;font:26px/1 "DM Serif Display",serif;color:var(--sage);padding-top:2px;transition:color .3s}
+ol.q li.done::before{color:var(--ink)}
+.qt{font-size:18px;line-height:1.35}
+h2{font-size:30px;line-height:1.1;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.sug{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 48px;gap:8px;margin-bottom:10px}
+.x{min-height:48px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:22px;cursor:pointer;border-radius:2px}
+.btn{font:500 13px Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;min-height:50px;padding:0 26px;border-radius:0;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.go{background:var(--btn);color:var(--btnink);border:1px solid var(--btn)}
+.go:disabled,.ghost:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+.msg{font-size:15px}.msg.ok{color:var(--ink)}.msg.ok::before{content:"✓ ";color:var(--sage)}.msg.err{color:#b4412b}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+footer{text-align:center;color:var(--mute);padding:0 16px 40px}
+@media(max-width:600px){.sug{grid-template-columns:minmax(0,1fr) 48px}.sug select{grid-column:1}.sug .x{grid-row:1/span 2;grid-column:2;height:auto}}
+@media(prefers-reduced-motion:reduce){.bar i,ol.q li::before{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img class="logo" src="data:image/png;base64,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" alt="Pomona Club">
+  <p class="lbl">Christmas party · Team vote</p>
+  <h1>Team Superlatives</h1>
+  <p class="lbl dl" id="dl">Voting closes Wed 9 December · 23:59</p>
+  <p class="lede">One person per category. Skip the ones you can't decide on, add your own at the bottom, and come back to change your votes any time before the deadline. Winners get announced at the Christmas party.</p>
+</div></header>
+
+<main>
+  <form id="f" class="card" novalidate>
+    <label class="lab lbl" for="who">Who's voting?</label>
+    <select id="who"></select>
+    <div class="meter"><div class="bar"><i id="bi"></i></div><span class="cnt" id="cnt">0 of 0 voted</span></div>
+    <ol class="q" id="q"></ol>
+
+    <h2 style="margin-top:36px">Suggest a superlative</h2>
+    <p class="sub">Got a better one? Write it in and pick who wins it.</p>
+    <div id="sugs"></div>
+    <button type="button" class="btn ghost" id="add">+ Add a superlative</button>
+
+    <div class="row">
+      <button type="submit" class="btn go" id="send">Submit my votes</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <p class="note">Votes stay secret until the party. Voting again under your name replaces your earlier ballot.</p>
+  </form>
+</main>
+<footer class="lbl">Train · Eat · Recover · Work — Madrid</footer>
+
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbw144YV3BQolOjAHSQv1WkeveLi-0gyoUa52Q_9sDGcOnOTqJD349k4YP3cizuCAM9f/exec";
+const TEAMS=[
+["Head coach Flavio",["Flavio","Rivaldo","Rober","Gabi R"]],
+["Pilates Retiro",["Sara","Ximena","Marian","Karla (Pilates Retiro)"]],
+["Retiro · Rodrigo & Jaume",["Rodrigo","Sergio","Estela","Jaume","Andrea","Emily","Fabi"]],
+["Running coaches",["Pedro (running)","Blanca","Sofia Collin"]],
+["Pilates Serrano",["Arantxa","Shelly","Gloria","Ainara","Yaresmi"]],
+["Head coach Sonsoles",["Sonsoles","Analu","Annette","Iron","Gilberto"]],
+["Serrano · Regina & Alba",["Regina Mendoza","María José","Karla (Serrano)","Camila","Alba","Vero","Albany","Carolina","Jessica","Emerkary","Dilia","Luna"]],
+["Corp",["Juan","Carlos","Fer","Regina (Corp)","Carol","Eva","Zain"]]];
+const SUPS=[
+"Most likely to bring the energy at a 7am class",
+"Most likely to call you out by name in class to push you",
+"Most likely to still be smiling in the last round of HIIT",
+"Best playlist taste (and will tell you about it)",
+"Most likely to run to El Retiro \"just for a quick one\" and come back 15 km later",
+"Most likely to say \"5 seconds left\" and count slowly to make it 10",
+"Most likely to have a post-workout smoothie waiting before class ends",
+"Most likely to make a burpee sound like a gift",
+"Most likely to turn the dance floor into a burpee challenge",
+"Most likely to say it's \"just the warm-up\" while everyone is in Zone 5",
+"Most likely to say \"I'm not competitive\" and then be the most competitive",
+"Most likely to become a fitness influencer",
+"Most likely to own a gym in 10 years",
+"Most likely to make you love the exercise you hate",
+"Most likely to turn a cooldown into a meditation retreat",
+"Most likely to cover your shift without asking why",
+"Biggest heart in Pomona",
+"Most likely to know every member by name",
+"Most likely to make the healthy bar sound like a Michelin restaurant",
+"Most likely to turn check-in into a 10-minute catch-up",
+"Most likely to own more activewear than regular clothes",
+"Most likely to read the message and reply three days later"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL=TEAMS.flatMap(t=>t[1]);
+const opts=ph=>`<option value="">${ph}</option>`+TEAMS.map(([t,n])=>`<optgroup label="${esc(t)}">${n.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');
+const $=id=>document.getElementById(id);
+const msg=(t,k)=>{$('msg').textContent=t;$('msg').className='msg '+(k||'')};
+$('who').innerHTML=opts('Choose your name');
+$('q').innerHTML=SUPS.map((s,i)=>`<li id="r${i}"><label class="qt" for="s${i}">${esc(s)}</label><select id="s${i}">${opts('Pick a teammate')}</select></li>`).join('');
+const sugBox=$('sugs');
+function addSug(t='',n=''){const d=document.createElement('div');d.className='sug';
+ d.innerHTML=`<input type="text" maxlength="120" placeholder="Most likely to…" aria-label="Your superlative"><select aria-label="Who wins it">${opts('Who wins it?')}</select><button type="button" class="x" aria-label="Remove">×</button>`;
+ d.querySelector('input').value=t;d.querySelector('select').value=ALL.includes(n)?n:'';
+ d.querySelector('.x').onclick=()=>{d.remove();if(!sugBox.children.length)addSug()};sugBox.append(d)}
+$('add').onclick=()=>{addSug();sugBox.lastElementChild.querySelector('input').focus()};
+function prog(){let c=0;SUPS.forEach((_,i)=>{const v=$('s'+i).value;$('r'+i).classList.toggle('done',!!v);if(v)c++});
+ $('cnt').textContent=`${c} of ${SUPS.length} voted`;$('bi').style.width=(c/SUPS.length*100)+'%'}
+$('q').addEventListener('change',prog);prog();addSug();
+
+const DEADLINE=Date.UTC(2026,11,9,22,59,59); // 9 Dec 23:59 Madrid
+const closed=()=>Date.now()>DEADLINE;
+function lock(){if(!closed())return;$('dl').textContent='Voting closed · 9 December';
+ $('f').querySelectorAll('select,input,button').forEach(el=>el.disabled=true);
+ msg('Voting has closed. See you at the Christmas party!','ok')}
+lock();setInterval(lock,60000);
+
+function fill(b){SUPS.forEach((s,i)=>{$('s'+i).value=(b&&b.votes&&b.votes[s])||''});
+ sugBox.innerHTML='';const sg=(b&&b.suggestions)||[];
+ if(sg.length)sg.forEach(x=>addSug(x.title||'',x.name||''));else addSug();prog()}
+
+// Load an earlier ballot when someone picks their name
+let loadId=0;
+$('who').addEventListener('change',async()=>{
+ const name=$('who').value;const id=++loadId;msg('');
+ $('send').textContent='Submit my votes';if(!name||closed())return;
+ try{msg('Checking for your earlier votes…');
+  const r=await fetch(API+'?voter='+encodeURIComponent(name));const j=await r.json();
+  if(id!==loadId)return;
+  if(j.ballot){fill(j.ballot);$('send').textContent='Update my votes';msg('Loaded your earlier votes. Change anything and resubmit.','ok')}
+  else msg('')}
+ catch(e){if(id===loadId)msg('')}});
+
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+ if(closed()){lock();return}
+ const votes={};SUPS.forEach((s,i)=>{const v=$('s'+i).value;if(v)votes[s]=v});
+ const suggestions=[...sugBox.children].map(d=>({title:d.querySelector('input').value.trim(),name:d.querySelector('select').value})).filter(x=>x.title);
+ const voter=$('who').value;
+ if(!voter){msg('Pick your name at the top first.','err');$('who').focus();return}
+ if(!Object.keys(votes).length&&!suggestions.length){msg('Vote in at least one category.','err');return}
+ $('send').disabled=true;msg('Saving…');
+ try{
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({voter,votes,suggestions})});
+  const j=await r.json();
+  if(!j.ok)throw new Error(j.error||'Save failed');
+  msg('Votes saved. Thank you! You can come back and change them before the deadline.','ok');$('send').textContent='Update my votes'}
+ catch(err){msg("Couldn't save your votes. Check your connection and try again.",'err')}
+ finally{if(!closed())$('send').disabled=false}});
+}
+</script>
+</body>
+</html>
