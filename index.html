@@ -14,7 +14,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,"Century
 h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
 .lbl{font:500 12px Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase}
 .top{background:var(--sage);color:#fff;padding:clamp(32px,5vw,60px) max(5vw,16px) 96px}
-.top .in{max-width:760px;margin:0 auto}
+.top .in{max-width:760px;margin:0 auto;position:relative}
+.lang{position:absolute;top:0;right:0;display:flex;border:1px solid #fff}
+.lang button{font:500 12px Jost,sans-serif;letter-spacing:.2em;background:transparent;color:#fff;border:0;min-width:48px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#000}
 .logo{display:block;width:clamp(170px,30vw,240px);height:auto;margin:0 0 clamp(36px,6vw,64px)}
 .top .lbl{color:#000;margin:0 0 14px}
 h1{font-size:clamp(40px,7vw,64px);line-height:1.02}
@@ -52,33 +55,34 @@ footer{text-align:center;color:var(--mute);padding:0 16px 40px}
 </head>
 <body>
 <header class="top"><div class="in">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
   <img class="logo" src="data:image/png;base64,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" alt="Pomona Club">
-  <p class="lbl">Christmas party · Team vote</p>
-  <h1>Team Superlatives</h1>
-  <p class="lbl dl" id="dl">Voting closes Wed 9 December · 23:59</p>
-  <p class="lede">One person per category. Skip the ones you can't decide on, add your own at the bottom, and come back to change your votes any time before the deadline. Winners get announced at the Christmas party.</p>
+  <p class="lbl" data-t="kick"></p>
+  <h1 data-t="h1">Team Superlatives</h1>
+  <p class="lbl dl" id="dl"></p>
+  <p class="lede" data-t="lede"></p>
 </div></header>
 
 <main>
   <form id="f" class="card" novalidate>
-    <label class="lab lbl" for="who">Who's voting?</label>
+    <label class="lab lbl" for="who" data-t="who"></label>
     <select id="who"></select>
     <div class="meter"><div class="bar"><i id="bi"></i></div><span class="cnt" id="cnt">0 of 0 voted</span></div>
     <ol class="q" id="q"></ol>
 
-    <h2 style="margin-top:36px">Suggest a superlative</h2>
-    <p class="sub">Got a better one? Write it in and pick who wins it.</p>
+    <h2 style="margin-top:36px" data-t="sugH"></h2>
+    <p class="sub" data-t="sugP"></p>
     <div id="sugs"></div>
-    <button type="button" class="btn ghost" id="add">+ Add a superlative</button>
+    <button type="button" class="btn ghost" id="add" data-t="add"></button>
 
     <div class="row">
-      <button type="submit" class="btn go" id="send">Submit my votes</button>
+      <button type="submit" class="btn go" id="send"></button>
       <span class="msg" id="msg" role="status"></span>
     </div>
-    <p class="note">Votes stay secret until the party. Voting again under your name replaces your earlier ballot.</p>
+    <p class="note" data-t="note"></p>
   </form>
 </main>
-<footer class="lbl">Train · Eat · Recover · Work — Madrid</footer>
+<footer class="lbl" data-t="foot"></footer>
 
 <script>
 {
@@ -92,83 +96,112 @@ const TEAMS=[
 ["Head coach Sonsoles",["Sonsoles","Analu","Annette","Iron","Gilberto"]],
 ["Serrano · Regina & Alba",["Regina Mendoza","María José","Karla (Serrano)","Camila","Alba","Vero","Albany","Carolina","Jessica","Emerkary","Dilia","Luna"]],
 ["Corp",["Juan","Carlos","Fer","Regina (Corp)","Carol","Eva","Zain"]]];
+// [English (saved to the sheet), Spanish]
 const SUPS=[
-"Most likely to bring the energy at a 7am class",
-"Most likely to call you out by name in class to push you",
-"Most likely to still be smiling in the last round of HIIT",
-"Best playlist taste (and will tell you about it)",
-"Most likely to run to El Retiro \"just for a quick one\" and come back 15 km later",
-"Most likely to say \"5 seconds left\" and count slowly to make it 10",
-"Most likely to have a post-workout smoothie waiting before class ends",
-"Most likely to make a burpee sound like a gift",
-"Most likely to turn the dance floor into a burpee challenge",
-"Most likely to say it's \"just the warm-up\" while everyone is in Zone 5",
-"Most likely to say \"I'm not competitive\" and then be the most competitive",
-"Most likely to become a fitness influencer",
-"Most likely to own a gym in 10 years",
-"Most likely to make you love the exercise you hate",
-"Most likely to turn a cooldown into a meditation retreat",
-"Most likely to cover your shift without asking why",
-"Biggest heart in Pomona",
-"Most likely to know every member by name",
-"Most likely to make the healthy bar sound like a Michelin restaurant",
-"Most likely to turn check-in into a 10-minute catch-up",
-"Most likely to own more activewear than regular clothes",
-"Most likely to read the message and reply three days later"];
+["Most likely to bring the energy at a 7am class","Más probable que traiga toda la energía a una clase de las 7:00"],
+["Most likely to call you out by name in class to push you","Más probable que te llame por tu nombre en clase para que des más"],
+["Most likely to still be smiling in the last round of HIIT","Más probable que siga sonriendo en la última ronda de HIIT"],
+["Best playlist taste (and will tell you about it)","Mejor gusto musical (y te lo va a contar)"],
+["Most likely to run to El Retiro \"just for a quick one\" and come back 15 km later","Más probable que salga a correr al Retiro \"solo un ratito\" y vuelva 15 km después"],
+["Most likely to say \"5 seconds left\" and count slowly to make it 10","Más probable que diga \"quedan 5 segundos\" y cuente tan despacio que sean 10"],
+["Most likely to have a post-workout smoothie waiting before class ends","Más probable que tenga el batido post-entreno listo antes de que acabe la clase"],
+["Most likely to make a burpee sound like a gift","Más probable que haga que un burpee suene a regalo"],
+["Most likely to turn the dance floor into a burpee challenge","Más probable que convierta la pista de baile en un reto de burpees"],
+["Most likely to say it's \"just the warm-up\" while everyone is in Zone 5","Más probable que diga que es \"solo el calentamiento\" mientras todos están en Zona 5"],
+["Most likely to say \"I'm not competitive\" and then be the most competitive","Más probable que diga \"no soy competitivo\" y sea el más competitivo de todos"],
+["Most likely to become a fitness influencer","Más probable que acabe siendo fitness influencer"],
+["Most likely to own a gym in 10 years","Más probable que tenga su propio gimnasio en 10 años"],
+["Most likely to make you love the exercise you hate","Más probable que te haga amar el ejercicio que odias"],
+["Most likely to turn a cooldown into a meditation retreat","Más probable que convierta la vuelta a la calma en un retiro de meditación"],
+["Most likely to cover your shift without asking why","Más probable que te cubra el turno sin preguntar por qué"],
+["Biggest heart in Pomona","El corazón más grande de Pomona"],
+["Most likely to know every member by name","Más probable que se sepa el nombre de todos los socios"],
+["Most likely to make the healthy bar sound like a Michelin restaurant","Más probable que haga que el Healthy Bar suene a restaurante con estrella Michelin"],
+["Most likely to turn check-in into a 10-minute catch-up","Más probable que convierta el check-in en una charla de 10 minutos"],
+["Most likely to own more activewear than regular clothes","Más probable que tenga más ropa de deporte que ropa normal"],
+["Most likely to read the message and reply three days later","Más probable que lea el mensaje y conteste tres días después"]];
+const T={
+en:{h1:"Team Superlatives",kick:"Christmas party · Team vote",dl:"Voting closes Wed 9 December · 23:59",dlClosed:"Voting closed · 9 December",
+lede:"One person per category. Skip the ones you can't decide on, add your own at the bottom, and come back to change your votes any time before the deadline. Winners get announced at the Christmas party.",
+who:"Who's voting?",whoPh:"Choose your name",pick:"Pick a teammate",cnt:(c,n)=>`${c} of ${n} voted`,
+sugH:"Suggest a superlative",sugP:"Got a better one? Write it in and pick who wins it.",sugPh:"Most likely to…",sugWho:"Who wins it?",add:"+ Add a superlative",
+send:"Submit my votes",update:"Update my votes",note:"Votes stay secret until the party. Voting again under your name replaces your earlier ballot.",
+foot:"Train · Eat · Recover · Work — Madrid",checking:"Checking for your earlier votes…",loaded:"Loaded your earlier votes. Change anything and resubmit.",
+noName:"Pick your name at the top first.",noVotes:"Vote in at least one category.",saving:"Saving…",
+saved:"Votes saved. Thank you! You can come back and change them before the deadline.",fail:"Couldn't save your votes. Check your connection and try again.",
+closed:"Voting has closed. See you at the Christmas party!",remove:"Remove"},
+es:{h1:"Superlativos del equipo",kick:"Fiesta de Navidad · Votación del equipo",dl:"La votación cierra el miércoles 9 de diciembre · 23:59",dlClosed:"Votación cerrada · 9 de diciembre",
+lede:"Una persona por categoría. Sáltate las que no tengas claras, añade las tuyas al final y vuelve a cambiar tus votos cuando quieras antes del cierre. Los ganadores se anuncian en la fiesta de Navidad.",
+who:"¿Quién vota?",whoPh:"Elige tu nombre",pick:"Elige a alguien",cnt:(c,n)=>`${c} de ${n} votadas`,
+sugH:"Propón una categoría",sugP:"¿Se te ocurre una mejor? Escríbela y elige quién la gana.",sugPh:"Más probable que…",sugWho:"¿Quién la gana?",add:"+ Añadir categoría",
+send:"Enviar mis votos",update:"Actualizar mis votos",note:"Los votos son secretos hasta la fiesta. Si vuelves a votar con tu nombre, se reemplaza tu votación anterior.",
+foot:"Train · Eat · Recover · Work — Madrid",checking:"Buscando tus votos anteriores…",loaded:"Hemos cargado tus votos anteriores. Cambia lo que quieras y vuelve a enviar.",
+noName:"Primero elige tu nombre arriba.",noVotes:"Vota en al menos una categoría.",saving:"Guardando…",
+saved:"¡Votos guardados, gracias! Puedes volver y cambiarlos antes del cierre.",fail:"No se han podido guardar tus votos. Revisa tu conexión e inténtalo de nuevo.",
+closed:"La votación ha cerrado. ¡Nos vemos en la fiesta de Navidad!",remove:"Quitar"}};
+let lang="en";
+try{const v=localStorage.getItem('pomona-lang');if(v==='en'||v==='es')lang=v;else if((navigator.language||'').toLowerCase().startsWith('es'))lang='es'}catch(e){}
+const t=k=>T[lang][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ALL=TEAMS.flatMap(t=>t[1]);
-const opts=ph=>`<option value="">${ph}</option>`+TEAMS.map(([t,n])=>`<optgroup label="${esc(t)}">${n.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');
+const ALL=TEAMS.flatMap(x=>x[1]);
+const opts=ph=>`<option value="">${esc(ph)}</option>`+TEAMS.map(([g,n])=>`<optgroup label="${esc(g)}">${n.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');
 const $=id=>document.getElementById(id);
-const msg=(t,k)=>{$('msg').textContent=t;$('msg').className='msg '+(k||'')};
-$('who').innerHTML=opts('Choose your name');
-$('q').innerHTML=SUPS.map((s,i)=>`<li id="r${i}"><label class="qt" for="s${i}">${esc(s)}</label><select id="s${i}">${opts('Pick a teammate')}</select></li>`).join('');
+let msgKey='',msgKind='',updating=false;
+const msg=(k,kind)=>{msgKey=k;msgKind=kind||'';$('msg').textContent=k?t(k):'';$('msg').className='msg '+msgKind};
+$('who').innerHTML=opts('');
+$('q').innerHTML=SUPS.map((s,i)=>`<li id="r${i}"><label class="qt" for="s${i}"></label><select id="s${i}">${opts('')}</select></li>`).join('');
 const sugBox=$('sugs');
-function addSug(t='',n=''){const d=document.createElement('div');d.className='sug';
- d.innerHTML=`<input type="text" maxlength="120" placeholder="Most likely to…" aria-label="Your superlative"><select aria-label="Who wins it">${opts('Who wins it?')}</select><button type="button" class="x" aria-label="Remove">×</button>`;
- d.querySelector('input').value=t;d.querySelector('select').value=ALL.includes(n)?n:'';
- d.querySelector('.x').onclick=()=>{d.remove();if(!sugBox.children.length)addSug()};sugBox.append(d)}
+function addSug(title='',n=''){const d=document.createElement('div');d.className='sug';
+ d.innerHTML=`<input type="text" maxlength="120"><select>${opts('')}</select><button type="button" class="x">×</button>`;
+ d.querySelector('input').value=title;d.querySelector('select').value=ALL.includes(n)?n:'';
+ d.querySelector('.x').onclick=()=>{d.remove();if(!sugBox.children.length)addSug()};sugBox.append(d);paintSug(d)}
+function paintSug(d){const i=d.querySelector('input');i.placeholder=t('sugPh');i.setAttribute('aria-label',t('sugH'));
+ const s=d.querySelector('select');s.options[0].text=t('sugWho');s.setAttribute('aria-label',t('sugWho'));d.querySelector('.x').setAttribute('aria-label',t('remove'))}
 $('add').onclick=()=>{addSug();sugBox.lastElementChild.querySelector('input').focus()};
 function prog(){let c=0;SUPS.forEach((_,i)=>{const v=$('s'+i).value;$('r'+i).classList.toggle('done',!!v);if(v)c++});
- $('cnt').textContent=`${c} of ${SUPS.length} voted`;$('bi').style.width=(c/SUPS.length*100)+'%'}
-$('q').addEventListener('change',prog);prog();addSug();
-
+ $('cnt').textContent=t('cnt')(c,SUPS.length);$('bi').style.width=(c/SUPS.length*100)+'%'}
 const DEADLINE=Date.UTC(2026,11,9,22,59,59); // 9 Dec 23:59 Madrid
 const closed=()=>Date.now()>DEADLINE;
-function lock(){if(!closed())return;$('dl').textContent='Voting closed · 9 December';
- $('f').querySelectorAll('select,input,button').forEach(el=>el.disabled=true);
- msg('Voting has closed. See you at the Christmas party!','ok')}
+function paint(){document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('dl').textContent=closed()?t('dlClosed'):t('dl');
+ $('who').options[0].text=t('whoPh');
+ SUPS.forEach((s,i)=>{document.querySelector(`label[for=s${i}]`).textContent=s[lang==='es'?1:0];$('s'+i).options[0].text=t('pick')});
+ [...sugBox.children].forEach(paintSug);
+ $('send').textContent=updating?t('update'):t('send');
+ if(msgKey)$('msg').textContent=t(msgKey);prog()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('pomona-lang',lang)}catch(e){}paint()});
+$('q').addEventListener('change',prog);addSug();paint();
+function lock(){if(!closed())return;$('dl').textContent=t('dlClosed');
+ $('f').querySelectorAll('select,input,button').forEach(el=>el.disabled=true);msg('closed','ok')}
 lock();setInterval(lock,60000);
-
-function fill(b){SUPS.forEach((s,i)=>{$('s'+i).value=(b&&b.votes&&b.votes[s])||''});
+function setUpdating(v){updating=v;$('send').textContent=v?t('update'):t('send')}
+function fill(b){SUPS.forEach((s,i)=>{$('s'+i).value=(b&&b.votes&&b.votes[s[0]])||''});
  sugBox.innerHTML='';const sg=(b&&b.suggestions)||[];
  if(sg.length)sg.forEach(x=>addSug(x.title||'',x.name||''));else addSug();prog()}
-
-// Load an earlier ballot when someone picks their name
 let loadId=0;
 $('who').addEventListener('change',async()=>{
- const name=$('who').value;const id=++loadId;msg('');
- $('send').textContent='Submit my votes';if(!name||closed())return;
- try{msg('Checking for your earlier votes…');
+ const name=$('who').value;const id=++loadId;msg('');setUpdating(false);if(!name||closed())return;
+ try{msg('checking');
   const r=await fetch(API+'?voter='+encodeURIComponent(name));const j=await r.json();
   if(id!==loadId)return;
-  if(j.ballot){fill(j.ballot);$('send').textContent='Update my votes';msg('Loaded your earlier votes. Change anything and resubmit.','ok')}
-  else msg('')}
+  if(j.ballot){fill(j.ballot);setUpdating(true);msg('loaded','ok')}else msg('')}
  catch(e){if(id===loadId)msg('')}});
-
 $('f').addEventListener('submit',async e=>{e.preventDefault();
  if(closed()){lock();return}
- const votes={};SUPS.forEach((s,i)=>{const v=$('s'+i).value;if(v)votes[s]=v});
+ const votes={};SUPS.forEach((s,i)=>{const v=$('s'+i).value;if(v)votes[s[0]]=v});
  const suggestions=[...sugBox.children].map(d=>({title:d.querySelector('input').value.trim(),name:d.querySelector('select').value})).filter(x=>x.title);
  const voter=$('who').value;
- if(!voter){msg('Pick your name at the top first.','err');$('who').focus();return}
- if(!Object.keys(votes).length&&!suggestions.length){msg('Vote in at least one category.','err');return}
- $('send').disabled=true;msg('Saving…');
+ if(!voter){msg('noName','err');$('who').focus();return}
+ if(!Object.keys(votes).length&&!suggestions.length){msg('noVotes','err');return}
+ $('send').disabled=true;msg('saving');
  try{
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({voter,votes,suggestions})});
   const j=await r.json();
   if(!j.ok)throw new Error(j.error||'Save failed');
-  msg('Votes saved. Thank you! You can come back and change them before the deadline.','ok');$('send').textContent='Update my votes'}
- catch(err){msg("Couldn't save your votes. Check your connection and try again.",'err')}
+  msg('saved','ok');setUpdating(true)}
+ catch(err){msg('fail','err')}
  finally{if(!closed())$('send').disabled=false}});
 }
 </script>
