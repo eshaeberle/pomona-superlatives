@@ -119,7 +119,7 @@ const SUPS=[
 ["Most likely to own more activewear than regular clothes","Más probable que tenga más ropa de deporte que ropa normal"],
 ["Most likely to read the message and reply three days later","Más probable que lea el mensaje y conteste tres días después"]];
 const T={
-en:{h1:"Team Superlatives",kick:"Christmas party · Team vote",dl:"Voting closes Wed 9 December · 23:59",dlClosed:"Voting closed · 9 December",
+en:{h1:"Team Superlatives",kick:"Christmas party · Team vote",dl:"Voting closes Thu 10 December · 23:59",dlClosed:"Voting closed · 10 December",
 lede:"One person per category. Skip the ones you can't decide on, add your own at the bottom, and come back to change your votes any time before the deadline. Winners get announced at the Christmas party.",
 who:"Who's voting?",whoPh:"Choose your name",pick:"Pick a person",cnt:(c,n)=>`${c} of ${n} voted`,
 sugH:"Suggest a superlative",sugP:"Got a better one? Write it in and pick who wins it.",sugPh:"Most likely to…",sugWho:"Who wins it?",add:"+ Add a superlative",
@@ -128,7 +128,7 @@ foot:"Train · Eat · Recover · Work — Madrid",checking:"Checking for your ea
 noName:"Pick your name at the top first.",noVotes:"Vote in at least one category.",saving:"Saving…",
 saved:"Votes saved. Thank you! You can come back and change them before the deadline.",fail:"Couldn't save your votes. Check your connection and try again.",
 closed:"Voting has closed. See you at the Christmas party!",remove:"Remove"},
-es:{h1:"Superlativos del equipo",kick:"Fiesta de Navidad · Votación del equipo",dl:"La votación cierra el miércoles 9 de diciembre · 23:59",dlClosed:"Votación cerrada · 9 de diciembre",
+es:{h1:"Superlativos del equipo",kick:"Fiesta de Navidad · Votación del equipo",dl:"La votación cierra el jueves 10 de diciembre · 23:59",dlClosed:"Votación cerrada · 10 de diciembre",
 lede:"Una persona por categoría. Sáltate las que no tengas claras, añade las tuyas al final y vuelve a cambiar tus votos cuando quieras antes del cierre. Los ganadores se anuncian en la fiesta de Navidad.",
 who:"¿Quién vota?",whoPh:"Elige tu nombre",pick:"Elige a alguien",cnt:(c,n)=>`${c} de ${n} votadas`,
 sugH:"Propón una categoría",sugP:"¿Se te ocurre una mejor? Escríbela y elige quién la gana.",sugPh:"Más probable que…",sugWho:"¿Quién la gana?",add:"+ Añadir categoría",
@@ -158,7 +158,7 @@ function paintSug(d){const i=d.querySelector('input');i.placeholder=t('sugPh');i
 $('add').onclick=()=>{addSug();sugBox.lastElementChild.querySelector('input').focus()};
 function prog(){let c=0;SUPS.forEach((_,i)=>{const v=$('s'+i).value;$('r'+i).classList.toggle('done',!!v);if(v)c++});
  $('cnt').textContent=t('cnt')(c,SUPS.length);$('bi').style.width=(c/SUPS.length*100)+'%'}
-const DEADLINE=Date.UTC(2026,11,9,22,59,59); // 9 Dec 23:59 Madrid
+const DEADLINE=Date.UTC(2026,11,10,22,59,59); // 9 Dec 23:59 Madrid
 const closed=()=>Date.now()>DEADLINE;
 function paint(){document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
